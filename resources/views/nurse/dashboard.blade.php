@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nurse Dashboard - HEAL&SMILE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .medical-gradient { background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="medical-gradient shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <i class="fas fa-heartbeat text-white text-2xl mr-3"></i>
+                    <span class="text-white text-xl font-bold">HEAL&SMILE</span>
+                    <span class="text-white ml-4 text-sm">Nurse Dashboard</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-white">Welcome, {{ Auth::user()->name }}</span>
+                    <form method="POST" action="{{ route('logout') }}" class="inline">
+                        @csrf
+                        <button type="submit" class="text-white hover:text-gray-200">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+        <!-- Header -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900">Nurse Dashboard</h1>
+            <p class="text-gray-600 mt-2">Manage patient care and nursing activities</p>
+        </div>
+
+        <!-- Profile Completion Alert -->
+        @if(!$nurseProfile || !$nurseProfile->specialization)
+        <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-6">
+            <div class="flex">
+                <div class="flex-shrink-0">
+                    <i class="fas fa-exclamation-triangle text-yellow-400"></i>
+                </div>
+                <div class="ml-3">
+                    <p class="text-sm text-yellow-700">
+                        Please complete your profile to provide better patient care.
+                        <a href="{{ route('nurse.profile.edit') }}" class="font-medium underline">Update Profile</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+        @endif
+
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-lg shadow card-hover p-6">
+                <div class="flex items-center">
+                    <div class="p-3 rounded-full bg-green-100 text-green-600">
+                        <i class="fas fa-user-injured text-2xl"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Assigned Patients</p>
+                        <p class="text-2xl font-semibold text-gray-900">18</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow card-hover p-6">
+                <div class="flex items-center">
+                    <div class="p-3 rounded-full bg-blue-100 text-blue-600">
+                        <i class="fas fa-pills text-2xl"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Medications</p>
+                        <p class="text-2xl font-semibold text-gray-900">12</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow card-hover p-6">
+                <div class="flex items-center">
+                    <div class="p-3 rounded-full bg-purple-100 text-purple-600">
+                        <i class="fas fa-clock text-2xl"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Shift Hours</p>
+                        <p class="text-2xl font-semibold text-gray-900">8</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow card-hover p-6">
+                <div class="flex items-center">
+                    <div class="p-3 rounded-full bg-orange-100 text-orange-600">
+                        <i class="fas fa-star text-2xl"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Rating</p>
+                        <p class="text-2xl font-semibold text-gray-900">4.9</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Profile Summary -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Profile Summary</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center">
+                            <i class="fas fa-user-nurse text-green-500 w-5"></i>
+                            <span class="ml-3 text-gray-700">{{ Auth::user()->name }}</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-medical-kit text-blue-500 w-5"></i>
+                            <span class="ml-3 text-gray-700">{{ $nurseProfile->specialization ?? 'Not specified' }}</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-building text-purple-500 w-5"></i>
+                            <span class="ml-3 text-gray-700">{{ $nurseProfile->department ?? 'Not specified' }}</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-clock text-orange-500 w-5"></i>
+                            <span class="ml-3 text-gray-700">{{ $nurseProfile->years_of_experience ?? 0 }} years experience</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t">
+                        <a href="{{ route('nurse.profile.edit') }}" class="inline-flex items-center px-4 py-2 bg-green-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-green-700 focus:bg-green-700 active:bg-green-900 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition ease-in-out duration-150">
+                            <i class="fas fa-edit mr-2"></i>
+                            Edit Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                        <button class="flex flex-col items-center p-4 border border-gray-200 rounded-lg hover:border-green-300 hover:bg-green-50 transition-colors">
+                            <i class="fas fa-user-injured text-2xl text-green-600 mb-2"></i>
+                            <span class="text-sm font-medium text-gray-700">Patient Care</span>
+                        </button>
+
+                        <button class="flex flex-col items-center p-4 border border-gray-200 rounded-lg hover:border-blue-300 hover:bg-blue-50 transition-colors">
+                            <i class="fas fa-pills text-2xl text-blue-600 mb-2"></i>
+                            <span class="text-sm font-medium text-gray-700">Medications</span>
+                        </button>
+
+                        <button class="flex flex-col items-center p-4 border border-gray-200 rounded-lg hover:border-purple-300 hover:bg-purple-50 transition-colors">
+                            <i class="fas fa-clipboard-check text-2xl text-purple-600 mb-2"></i>
+                            <span class="text-sm font-medium text-gray-700">Check List</span>
+                        </button>
+
+                        <button class="flex flex-col items-center p-4 border border-gray-200 rounded-lg hover:border-orange-300 hover:bg-orange-50 transition-colors">
+                            <i class="fas fa-chart-line text-2xl text-orange-600 mb-2"></i>
+                            <span class="text-sm font-medium text-gray-700">Reports</span>
+                        </button>
+
+                        <button class="flex flex-col items-center p-4 border border-gray-200 rounded-lg hover:border-red-300 hover:bg-red-50 transition-colors">
+                            <i class="fas fa-calendar-alt text-2xl text-red-600 mb-2"></i>
+                            <span class="text-sm font-medium text-gray-700">Schedule</span>
+                        </button>
+
+                        <button class="flex flex-col items-center p-4 border border-gray-200 rounded-lg hover:border-indigo-300 hover:bg-indigo-50 transition-colors">
+                            <i class="fas fa-cog text-2xl text-indigo-600 mb-2"></i>
+                            <span class="text-sm font-medium text-gray-700">Settings</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="mt-8">
+            <div class="bg-white rounded-lg shadow p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">Recent Activity</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-pills text-green-500"></i>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm text-gray-900">Administered medication to Patient #205</p>
+                            <p class="text-xs text-gray-500">1 hour ago</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-thermometer-half text-blue-500"></i>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm text-gray-900">Vital signs check completed for Ward A</p>
+                            <p class="text-xs text-gray-500">3 hours ago</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-clipboard text-purple-500"></i>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm text-gray-900">Updated patient care plan for Patient #187</p>
+                            <p class="text-xs text-gray-500">5 hours ago</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
