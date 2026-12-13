@@ -5,8 +5,8 @@ The app runs as a Docker container on **Render** (free web service) and stores i
 ## 1. Create the database on Neon
 
 1. Sign up at https://neon.com and create a project (any name, e.g. `heal`), pick the region closest to you.
-2. On the project dashboard click **Connect**, choose the default branch and database, and copy the **connection string**. It looks like
-   `postgresql://user:password@ep-xxxx.region.aws.neon.tech/neondb?sslmode=require`
+2. On the project dashboard click **Connect**, choose the default branch and database, **turn off "Connection pooling"**, and copy the **connection string**. It looks like
+   `postgresql://user:password@ep-xxxx.region.aws.neon.tech/neondb?sslmode=require` (no `-pooler` in the host). The pooled connection breaks database migrations.
 3. Keep it private: it contains the database password.
 
 ## 2. Create the web service on Render
