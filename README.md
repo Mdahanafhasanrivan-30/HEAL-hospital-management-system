@@ -4,7 +4,7 @@
 
 ## Live Demo
 
-**Try it here:** _link added after deployment_ (free hosting, so the first load after a quiet period can take up to a minute while the server wakes up)
+**Try it here: [heal-hospital.onrender.com](https://heal-hospital.onrender.com)**
 
 | Role | Email | Password |
 | :--- | :--- | :--- |
