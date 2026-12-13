@@ -19,7 +19,30 @@ class PatientController extends Controller
         $user = Auth::user();
         $patientProfile = $user->patientProfile;
 
-        return view('patient.dashboard', compact('user', 'patientProfile'));
+        // Real numbers for the dashboard cards (they used to be hard-coded)
+        $upcomingAppointments = \App\Models\Appointment::with(['doctor', 'doctorProfile'])
+            ->where('patient_id', $user->id)
+            ->whereDate('appointment_date', '>=', today())
+            ->where(function ($q) {
+                $q->where('patient_attended', false)->orWhere('doctor_visited', false);
+            })
+            ->orderBy('appointment_date')
+            ->orderBy('appointment_time')
+            ->take(5)
+            ->get();
+
+        $stats = [
+            ['label' => 'Upcoming Appointments', 'value' => \App\Models\Appointment::where('patient_id', $user->id)
+                ->whereDate('appointment_date', '>=', today())
+                ->where(function ($q) {
+                    $q->where('patient_attended', false)->orWhere('doctor_visited', false);
+                })->count()],
+            ['label' => 'Prescriptions', 'value' => \App\Models\Prescription::where('patient_id', $user->id)->count()],
+            ['label' => 'Medical Tests', 'value' => \App\Models\Test::where('patient_id', $user->id)->count()],
+            ['label' => 'Pending Requests', 'value' => \App\Models\AppointmentRequest::where('patient_id', $user->id)->where('status', 'pending')->count()],
+        ];
+
+        return view('patient.dashboard', compact('user', 'patientProfile', 'stats', 'upcomingAppointments'));
     }
 
     /**

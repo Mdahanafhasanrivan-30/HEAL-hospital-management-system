@@ -42,8 +42,14 @@ class RegistrationTest extends TestCase
         $response = $this->post('/register', [
             'name' => 'Test User',
             'email' => 'test@example.com',
-            'password' => 'password',
-            'password_confirmation' => 'password',
+            // The app uses its own registration form with hospital fields
+            'password' => 'Password@123',
+            'password_confirmation' => 'Password@123',
+            'age' => 30,
+            'contact_no' => '01700000000',
+            'gender' => 'male',
+            'birth_date' => '1995-01-01',
+            'user_type' => 'patient',
             'terms' => Jetstream::hasTermsAndPrivacyPolicyFeature(),
         ]);
 

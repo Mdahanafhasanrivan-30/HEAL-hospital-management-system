@@ -19,13 +19,16 @@ class AppointmentRequest extends Model
         'status',
         'admin_notes',
         'approved_by',
-        'approved_at'
+        'approved_at',
+        'processed_by',
+        'rejected_at'
     ];
 
     protected $casts = [
         'preferred_date' => 'date',
         'preferred_time' => 'datetime',
         'approved_at' => 'datetime',
+        'rejected_at' => 'datetime',
     ];
 
     /**
@@ -49,7 +52,7 @@ class AppointmentRequest extends Model
      */
     public function approvedBy()
     {
-        return $this->belongsTo(User::class, 'approved_by');
+        return $this->belongsTo(User::class, 'processed_by');
     }
 
     /**

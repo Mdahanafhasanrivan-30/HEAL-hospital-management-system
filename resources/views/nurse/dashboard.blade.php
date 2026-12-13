@@ -67,8 +67,8 @@
                         <i class="fas fa-user-injured text-2xl"></i>
                     </div>
                     <div class="ml-4">
-                        <p class="text-sm font-medium text-gray-600">Assigned Patients</p>
-                        <p class="text-2xl font-semibold text-gray-900">18</p>
+                        <p class="text-sm font-medium text-gray-600">{{ $stats[0]['label'] }}</p>
+                        <p class="text-2xl font-semibold text-gray-900">{{ $stats[0]['value'] }}</p>
                     </div>
                 </div>
             </div>
@@ -79,8 +79,8 @@
                         <i class="fas fa-pills text-2xl"></i>
                     </div>
                     <div class="ml-4">
-                        <p class="text-sm font-medium text-gray-600">Medications</p>
-                        <p class="text-2xl font-semibold text-gray-900">12</p>
+                        <p class="text-sm font-medium text-gray-600">{{ $stats[1]['label'] }}</p>
+                        <p class="text-2xl font-semibold text-gray-900">{{ $stats[1]['value'] }}</p>
                     </div>
                 </div>
             </div>
@@ -91,8 +91,8 @@
                         <i class="fas fa-clock text-2xl"></i>
                     </div>
                     <div class="ml-4">
-                        <p class="text-sm font-medium text-gray-600">Shift Hours</p>
-                        <p class="text-2xl font-semibold text-gray-900">8</p>
+                        <p class="text-sm font-medium text-gray-600">{{ $stats[2]['label'] }}</p>
+                        <p class="text-2xl font-semibold text-gray-900">{{ $stats[2]['value'] }}</p>
                     </div>
                 </div>
             </div>
@@ -103,8 +103,8 @@
                         <i class="fas fa-star text-2xl"></i>
                     </div>
                     <div class="ml-4">
-                        <p class="text-sm font-medium text-gray-600">Rating</p>
-                        <p class="text-2xl font-semibold text-gray-900">4.9</p>
+                        <p class="text-sm font-medium text-gray-600">{{ $stats[3]['label'] }}</p>
+                        <p class="text-2xl font-semibold text-gray-900">{{ $stats[3]['value'] }}</p>
                     </div>
                 </div>
             </div>
@@ -148,35 +148,40 @@
                 <div class="bg-white rounded-lg shadow p-6">
                     <h3 class="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
                     <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
-                        <button class="flex flex-col items-center p-4 border border-gray-200 rounded-lg hover:border-green-300 hover:bg-green-50 transition-colors">
+                        <button type="button" disabled title="Coming soon" class="flex flex-col items-center p-4 border border-gray-200 rounded-lg transition-colors opacity-60 cursor-not-allowed">
                             <i class="fas fa-user-injured text-2xl text-green-600 mb-2"></i>
                             <span class="text-sm font-medium text-gray-700">Patient Care</span>
+                            <span class="text-xs text-gray-400">Coming soon</span>
                         </button>
 
-                        <button class="flex flex-col items-center p-4 border border-gray-200 rounded-lg hover:border-blue-300 hover:bg-blue-50 transition-colors">
+                        <button type="button" disabled title="Coming soon" class="flex flex-col items-center p-4 border border-gray-200 rounded-lg transition-colors opacity-60 cursor-not-allowed">
                             <i class="fas fa-pills text-2xl text-blue-600 mb-2"></i>
                             <span class="text-sm font-medium text-gray-700">Medications</span>
+                            <span class="text-xs text-gray-400">Coming soon</span>
                         </button>
 
-                        <button class="flex flex-col items-center p-4 border border-gray-200 rounded-lg hover:border-purple-300 hover:bg-purple-50 transition-colors">
+                        <button type="button" disabled title="Coming soon" class="flex flex-col items-center p-4 border border-gray-200 rounded-lg transition-colors opacity-60 cursor-not-allowed">
                             <i class="fas fa-clipboard-check text-2xl text-purple-600 mb-2"></i>
                             <span class="text-sm font-medium text-gray-700">Check List</span>
+                            <span class="text-xs text-gray-400">Coming soon</span>
                         </button>
 
-                        <button class="flex flex-col items-center p-4 border border-gray-200 rounded-lg hover:border-orange-300 hover:bg-orange-50 transition-colors">
+                        <button type="button" disabled title="Coming soon" class="flex flex-col items-center p-4 border border-gray-200 rounded-lg transition-colors opacity-60 cursor-not-allowed">
                             <i class="fas fa-chart-line text-2xl text-orange-600 mb-2"></i>
                             <span class="text-sm font-medium text-gray-700">Reports</span>
+                            <span class="text-xs text-gray-400">Coming soon</span>
                         </button>
 
-                        <button class="flex flex-col items-center p-4 border border-gray-200 rounded-lg hover:border-red-300 hover:bg-red-50 transition-colors">
+                        <button type="button" disabled title="Coming soon" class="flex flex-col items-center p-4 border border-gray-200 rounded-lg transition-colors opacity-60 cursor-not-allowed">
                             <i class="fas fa-calendar-alt text-2xl text-red-600 mb-2"></i>
                             <span class="text-sm font-medium text-gray-700">Schedule</span>
+                            <span class="text-xs text-gray-400">Coming soon</span>
                         </button>
 
-                        <button class="flex flex-col items-center p-4 border border-gray-200 rounded-lg hover:border-indigo-300 hover:bg-indigo-50 transition-colors">
+                        <a href="{{ route('nurse.profile.edit') }}" class="flex flex-col items-center p-4 border border-gray-200 rounded-lg hover:border-indigo-300 hover:bg-indigo-50 transition-colors">
                             <i class="fas fa-cog text-2xl text-indigo-600 mb-2"></i>
                             <span class="text-sm font-medium text-gray-700">Settings</span>
-                        </button>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -187,35 +192,19 @@
             <div class="bg-white rounded-lg shadow p-6">
                 <h3 class="text-lg font-semibold text-gray-900 mb-4">Recent Activity</h3>
                 <div class="space-y-4">
+                    @forelse($activity as $item)
                     <div class="flex items-center p-3 bg-gray-50 rounded-lg">
                         <div class="flex-shrink-0">
-                            <i class="fas fa-pills text-green-500"></i>
+                            <i class="fas {{ $item['icon'] }} {{ $item['color'] }}"></i>
                         </div>
                         <div class="ml-3">
-                            <p class="text-sm text-gray-900">Administered medication to Patient #205</p>
-                            <p class="text-xs text-gray-500">1 hour ago</p>
+                            <p class="text-sm text-gray-900">{{ $item['text'] }}</p>
+                            <p class="text-xs text-gray-500">{{ optional($item['time'])->diffForHumans() }}</p>
                         </div>
                     </div>
-                    
-                    <div class="flex items-center p-3 bg-gray-50 rounded-lg">
-                        <div class="flex-shrink-0">
-                            <i class="fas fa-thermometer-half text-blue-500"></i>
-                        </div>
-                        <div class="ml-3">
-                            <p class="text-sm text-gray-900">Vital signs check completed for Ward A</p>
-                            <p class="text-xs text-gray-500">3 hours ago</p>
-                        </div>
-                    </div>
-                    
-                    <div class="flex items-center p-3 bg-gray-50 rounded-lg">
-                        <div class="flex-shrink-0">
-                            <i class="fas fa-clipboard text-purple-500"></i>
-                        </div>
-                        <div class="ml-3">
-                            <p class="text-sm text-gray-900">Updated patient care plan for Patient #187</p>
-                            <p class="text-xs text-gray-500">5 hours ago</p>
-                        </div>
-                    </div>
+                    @empty
+                    <p class="text-sm text-gray-500">No recent activity yet.</p>
+                    @endforelse
                 </div>
             </div>
         </div>

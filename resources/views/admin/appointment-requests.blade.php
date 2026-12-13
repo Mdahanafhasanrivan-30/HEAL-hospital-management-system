@@ -121,8 +121,10 @@
                                 <div class="text-sm text-gray-700">
                                     <i class="fas fa-birthday-cake text-orange-500 mr-2"></i>
                                     <strong>Age:</strong> 
-                                    @if($request->patient->patientProfile->date_of_birth)
-                                        {{ \Carbon\Carbon::parse($request->patient->patientProfile->date_of_birth)->age }} years
+                                    @if($request->patient->birth_date)
+                                        {{ $request->patient->birth_date->age }} years
+                                    @elseif($request->patient->age)
+                                        {{ $request->patient->age }} years
                                     @else
                                         N/A
                                     @endif
@@ -133,7 +135,7 @@
                                 </div>
                                 <div class="text-sm text-gray-700">
                                     <i class="fas fa-phone text-green-500 mr-2"></i>
-                                    <strong>Phone:</strong> {{ $request->patient->patientProfile->phone ?? 'N/A' }}
+                                    <strong>Phone:</strong> {{ $request->patient->contact_no ?? 'N/A' }}
                                 </div>
                             </div>
                             @endif

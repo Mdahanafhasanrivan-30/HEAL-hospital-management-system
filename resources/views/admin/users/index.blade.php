@@ -29,6 +29,12 @@
             </div>
         @endif
 
+        @if(session('error'))
+            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg mb-6">
+                {{ session('error') }}
+            </div>
+        @endif
+
         <!-- Filter and Search -->
         <div class="medical-card p-6 mb-8">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">

@@ -67,8 +67,8 @@
                         <i class="fas fa-calendar-check text-2xl"></i>
                     </div>
                     <div class="ml-4">
-                        <p class="text-sm font-medium text-gray-600">Upcoming Appointments</p>
-                        <p class="text-2xl font-semibold text-gray-900">3</p>
+                        <p class="text-sm font-medium text-gray-600">{{ $stats[0]['label'] }}</p>
+                        <p class="text-2xl font-semibold text-gray-900">{{ $stats[0]['value'] }}</p>
                     </div>
                 </div>
             </div>
@@ -79,8 +79,8 @@
                         <i class="fas fa-prescription-bottle-alt text-2xl"></i>
                     </div>
                     <div class="ml-4">
-                        <p class="text-sm font-medium text-gray-600">Active Prescriptions</p>
-                        <p class="text-2xl font-semibold text-gray-900">2</p>
+                        <p class="text-sm font-medium text-gray-600">{{ $stats[1]['label'] }}</p>
+                        <p class="text-2xl font-semibold text-gray-900">{{ $stats[1]['value'] }}</p>
                     </div>
                 </div>
             </div>
@@ -91,8 +91,8 @@
                         <i class="fas fa-file-medical text-2xl"></i>
                     </div>
                     <div class="ml-4">
-                        <p class="text-sm font-medium text-gray-600">Medical Records</p>
-                        <p class="text-2xl font-semibold text-gray-900">8</p>
+                        <p class="text-sm font-medium text-gray-600">{{ $stats[2]['label'] }}</p>
+                        <p class="text-2xl font-semibold text-gray-900">{{ $stats[2]['value'] }}</p>
                     </div>
                 </div>
             </div>
@@ -103,8 +103,8 @@
                         <i class="fas fa-heartbeat text-2xl"></i>
                     </div>
                     <div class="ml-4">
-                        <p class="text-sm font-medium text-gray-600">Health Score</p>
-                        <p class="text-2xl font-semibold text-gray-900">85%</p>
+                        <p class="text-sm font-medium text-gray-600">{{ $stats[3]['label'] }}</p>
+                        <p class="text-2xl font-semibold text-gray-900">{{ $stats[3]['value'] }}</p>
                     </div>
                 </div>
             </div>
@@ -164,24 +164,25 @@
                             <span class="text-sm font-medium text-gray-700">Book Appointment</span>
                         </a>
 
-                        <button class="flex flex-col items-center p-4 border border-gray-200 rounded-lg hover:border-purple-300 hover:bg-purple-50 transition-colors">
+                        <a href="{{ route('patient.medical-history.show') }}" class="flex flex-col items-center p-4 border border-gray-200 rounded-lg hover:border-purple-300 hover:bg-purple-50 transition-colors">
                             <i class="fas fa-file-medical text-2xl text-purple-600 mb-2"></i>
                             <span class="text-sm font-medium text-gray-700">Medical Records</span>
-                        </button>
+                        </a>
 
-                        <button class="flex flex-col items-center p-4 border border-gray-200 rounded-lg hover:border-orange-300 hover:bg-orange-50 transition-colors">
+                        <a href="{{ route('patient.appointments') }}" class="flex flex-col items-center p-4 border border-gray-200 rounded-lg hover:border-orange-300 hover:bg-orange-50 transition-colors">
                             <i class="fas fa-prescription text-2xl text-orange-600 mb-2"></i>
                             <span class="text-sm font-medium text-gray-700">Prescriptions</span>
-                        </button>
+                        </a>
 
                         <a href="{{ route('patient.medical-tests.index') }}" class="flex flex-col items-center p-4 border border-gray-200 rounded-lg hover:border-red-300 hover:bg-red-50 transition-colors">
                             <i class="fas fa-flask text-2xl text-red-600 mb-2"></i>
                             <span class="text-sm font-medium text-gray-700">Medical Tests</span>
                         </a>
 
-                        <button class="flex flex-col items-center p-4 border border-gray-200 rounded-lg hover:border-indigo-300 hover:bg-indigo-50 transition-colors">
+                        <button type="button" disabled title="Coming soon" class="flex flex-col items-center p-4 border border-gray-200 rounded-lg transition-colors opacity-60 cursor-not-allowed">
                             <i class="fas fa-credit-card text-2xl text-indigo-600 mb-2"></i>
                             <span class="text-sm font-medium text-gray-700">Billing</span>
+                            <span class="text-xs text-gray-400">Coming soon</span>
                         </button>
                     </div>
                 </div>
@@ -193,53 +194,26 @@
             <div class="bg-white rounded-lg shadow p-6">
                 <h3 class="text-lg font-semibold text-gray-900 mb-4">Upcoming Appointments</h3>
                 <div class="space-y-4">
+                    @forelse($upcomingAppointments as $appointment)
                     <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
                         <div class="flex items-center">
                             <div class="flex-shrink-0">
                                 <i class="fas fa-user-md text-blue-500 text-xl"></i>
                             </div>
                             <div class="ml-4">
-                                <p class="text-sm font-medium text-gray-900">Dr. Sarah Johnson - Cardiology</p>
-                                <p class="text-xs text-gray-500">Tomorrow, 10:00 AM</p>
+                                <p class="text-sm font-medium text-gray-900">{{ optional($appointment->doctor)->name }}@if(optional($appointment->doctorProfile)->specialization) - {{ $appointment->doctorProfile->specialization }}@endif</p>
+                                <p class="text-xs text-gray-500">{{ $appointment->appointment_date->format('l, M d, Y') }}, {{ $appointment->appointment_time->format('g:i A') }}</p>
                             </div>
                         </div>
                         <div class="flex space-x-2">
-                            <button class="px-3 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">Reschedule</button>
-                            <button class="px-3 py-1 bg-red-100 text-red-800 text-xs rounded-full">Cancel</button>
+                            <a href="{{ route('patient.appointments') }}" class="px-3 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">View</a>
                         </div>
                     </div>
-                    
-                    <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-                        <div class="flex items-center">
-                            <div class="flex-shrink-0">
-                                <i class="fas fa-user-md text-green-500 text-xl"></i>
-                            </div>
-                            <div class="ml-4">
-                                <p class="text-sm font-medium text-gray-900">Dr. Michael Chen - General Medicine</p>
-                                <p class="text-xs text-gray-500">Friday, 2:30 PM</p>
-                            </div>
-                        </div>
-                        <div class="flex space-x-2">
-                            <button class="px-3 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">Reschedule</button>
-                            <button class="px-3 py-1 bg-red-100 text-red-800 text-xs rounded-full">Cancel</button>
-                        </div>
+                    @empty
+                    <div class="p-4 bg-gray-50 rounded-lg text-sm text-gray-500">
+                        No upcoming appointments. <a href="{{ route('patient.book-appointment') }}" class="text-blue-600 underline">Book one now</a>.
                     </div>
-                    
-                    <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-                        <div class="flex items-center">
-                            <div class="flex-shrink-0">
-                                <i class="fas fa-flask text-purple-500 text-xl"></i>
-                            </div>
-                            <div class="ml-4">
-                                <p class="text-sm font-medium text-gray-900">Lab Test - Blood Work</p>
-                                <p class="text-xs text-gray-500">Next Monday, 8:00 AM</p>
-                            </div>
-                        </div>
-                        <div class="flex space-x-2">
-                            <button class="px-3 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">Reschedule</button>
-                            <button class="px-3 py-1 bg-red-100 text-red-800 text-xs rounded-full">Cancel</button>
-                        </div>
-                    </div>
+                    @endforelse
                 </div>
             </div>
         </div>

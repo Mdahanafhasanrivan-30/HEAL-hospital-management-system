@@ -16,6 +16,13 @@ class PatientProfile extends Model
         'disease_duration',
         'blood_group',
         'description',
+        'emergency_contact',
+        'emergency_phone',
+        'allergies',
+        'medical_history',
+        'current_medications',
+        'insurance_provider',
+        'insurance_number',
     ];
 
     /**

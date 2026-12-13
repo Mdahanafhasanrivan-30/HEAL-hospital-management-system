@@ -1,0 +1,37 @@
+# Render Blueprint: free web service (Docker). The database lives on Neon's free
+# PostgreSQL plan (Render's free database is deleted after 30 days).
+# Setup steps: see DEPLOYMENT.md
+services:
+  - type: web
+    name: heal-hospital
+    runtime: docker
+    plan: free
+    healthCheckPath: /up
+    autoDeploy: true
+    envVars:
+      - key: APP_NAME
+        value: HEAL
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        generateValue: true
+      - key: APP_URL
+        sync: false
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        sync: false
+      - key: DB_SSLMODE
+        value: require
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: SEED_DEMO_DATA
+        value: "true"

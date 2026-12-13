@@ -39,7 +39,7 @@
                 <div class="mt-4">
                     <div class="flex items-center text-sm text-green-600">
                         <i class="fas fa-arrow-up mr-1"></i>
-                        <span>+12% from last month</span>
+                        <span>+{{ array_sum($newThisMonth) }} new this month</span>
                     </div>
                 </div>
             </div>
@@ -57,7 +57,7 @@
                 <div class="mt-4">
                     <div class="flex items-center text-sm text-blue-600">
                         <i class="fas fa-arrow-up mr-1"></i>
-                        <span>+5% from last month</span>
+                        <span>+{{ $newThisMonth['doctor'] ?? 0 }} new this month</span>
                     </div>
                 </div>
             </div>
@@ -75,7 +75,7 @@
                 <div class="mt-4">
                     <div class="flex items-center text-sm text-green-600">
                         <i class="fas fa-arrow-up mr-1"></i>
-                        <span>+18% from last month</span>
+                        <span>+{{ $newThisMonth['patient'] ?? 0 }} new this month</span>
                     </div>
                 </div>
             </div>
@@ -93,7 +93,7 @@
                 <div class="mt-4">
                     <div class="flex items-center text-sm text-green-600">
                         <i class="fas fa-arrow-up mr-1"></i>
-                        <span>+8% from last month</span>
+                        <span>+{{ ($newThisMonth['nurse'] ?? 0) + ($newThisMonth['staff'] ?? 0) }} new this month</span>
                     </div>
                 </div>
             </div>
@@ -105,7 +105,7 @@
                 <i class="fas fa-bolt text-yellow-500 mr-2"></i>
                 Quick Actions
             </h2>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
                 <a href="{{ route('admin.users.create') }}" class="flex flex-col items-center p-4 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors duration-300">
                     <i class="fas fa-user-plus text-2xl text-blue-500 mb-2"></i>
                     <span class="text-sm font-medium text-blue-700">Add User</span>
@@ -121,6 +121,10 @@
                 <a href="{{ route('admin.appointments.create') }}" class="flex flex-col items-center p-4 bg-purple-50 rounded-lg hover:bg-purple-100 transition-colors duration-300">
                     <i class="fas fa-calendar-plus text-2xl text-purple-500 mb-2"></i>
                     <span class="text-sm font-medium text-purple-700">Create Appointment</span>
+                </a>
+                <a href="{{ route('admin.messages') }}" class="flex flex-col items-center p-4 bg-pink-50 rounded-lg hover:bg-pink-100 transition-colors duration-300">
+                    <i class="fas fa-envelope text-2xl text-pink-500 mb-2"></i>
+                    <span class="text-sm font-medium text-pink-700">Contact Messages</span>
                 </a>
             </div>
         </div>
@@ -159,34 +163,17 @@
                     Recent Activity
                 </h2>
                 <div class="space-y-4">
-                    <div class="flex items-center p-3 bg-blue-50 rounded-lg">
-                        <i class="fas fa-user-plus text-blue-500 mr-3"></i>
+                    @forelse($activity as $item)
+                    <div class="flex items-center p-3 {{ $item['bg'] }} rounded-lg">
+                        <i class="fas {{ $item['icon'] }} {{ $item['color'] }} mr-3"></i>
                         <div>
-                            <p class="text-sm font-medium text-gray-900">New patient registered</p>
-                            <p class="text-xs text-gray-500">2 minutes ago</p>
+                            <p class="text-sm font-medium text-gray-900">{{ $item['text'] }}</p>
+                            <p class="text-xs text-gray-500">{{ optional($item['time'])->diffForHumans() }}</p>
                         </div>
                     </div>
-                    <div class="flex items-center p-3 bg-green-50 rounded-lg">
-                        <i class="fas fa-calendar-check text-green-500 mr-3"></i>
-                        <div>
-                            <p class="text-sm font-medium text-gray-900">Appointment scheduled</p>
-                            <p class="text-xs text-gray-500">15 minutes ago</p>
-                        </div>
-                    </div>
-                    <div class="flex items-center p-3 bg-yellow-50 rounded-lg">
-                        <i class="fas fa-user-edit text-yellow-500 mr-3"></i>
-                        <div>
-                            <p class="text-sm font-medium text-gray-900">Doctor profile updated</p>
-                            <p class="text-xs text-gray-500">1 hour ago</p>
-                        </div>
-                    </div>
-                    <div class="flex items-center p-3 bg-purple-50 rounded-lg">
-                        <i class="fas fa-file-medical text-purple-500 mr-3"></i>
-                        <div>
-                            <p class="text-sm font-medium text-gray-900">Medical record added</p>
-                            <p class="text-xs text-gray-500">3 hours ago</p>
-                        </div>
-                    </div>
+                    @empty
+                    <p class="text-sm text-gray-500">No activity yet.</p>
+                    @endforelse
                 </div>
             </div>
         </div>

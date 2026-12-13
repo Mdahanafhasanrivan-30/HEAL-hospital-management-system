@@ -220,7 +220,7 @@ class AppointmentController extends Controller
             'admin_notes' => $request->admin_notes
         ]);
 
-        return redirect()->route('dashboard')->with('success', 'Appointment request approved and appointment created successfully!');
+        return redirect()->route('admin.appointment-requests')->with('success', 'Appointment request approved and appointment created successfully!');
     }
 
     /**
@@ -252,7 +252,7 @@ class AppointmentController extends Controller
             'admin_notes' => $request->admin_notes
         ]);
 
-        return redirect()->route('dashboard')->with('success', 'Appointment request rejected.');
+        return redirect()->route('admin.appointment-requests')->with('success', 'Appointment request rejected.');
     }
 
     /**
@@ -310,7 +310,7 @@ class AppointmentController extends Controller
             abort(403, 'Prescription can only be issued for completed visits without an existing prescription.');
         }
 
-        if ($appointment->doctor_id !== $user->id) {
+        if ((int) $appointment->doctor_id !== (int) $user->id) {
             abort(403, 'You can only create prescriptions for your own patients.');
         }
 
@@ -335,7 +335,7 @@ class AppointmentController extends Controller
             abort(403, 'Prescription can only be issued for completed visits without an existing prescription.');
         }
 
-        if ($appointment->doctor_id !== $user->id) {
+        if ((int) $appointment->doctor_id !== (int) $user->id) {
             abort(403, 'You can only create prescriptions for your own patients.');
         }
 
@@ -378,7 +378,7 @@ class AppointmentController extends Controller
         }
 
         // Only allow patient or doctor to view
-        if ($user->id !== $appointment->patient_id && $user->id !== $appointment->doctor_id) {
+        if ((int) $user->id !== (int) $appointment->patient_id && (int) $user->id !== (int) $appointment->doctor_id) {
             abort(403, 'Access denied');
         }
 

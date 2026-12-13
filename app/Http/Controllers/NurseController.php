@@ -18,7 +18,23 @@ class NurseController extends Controller
         $user = Auth::user();
         $nurseProfile = $user->nurseProfile;
 
-        return view('nurse.dashboard', compact('user', 'nurseProfile'));
+        // Real numbers for the dashboard cards (they used to be hard-coded)
+        $stats = [
+            ['label' => 'Registered Patients', 'value' => User::where('user_type', 'patient')->count()],
+            ['label' => "Today's Appointments", 'value' => \App\Models\Appointment::whereDate('appointment_date', today())->count()],
+            ['label' => 'Shift', 'value' => ucfirst($nurseProfile->shift_preference ?? 'Not set')],
+            ['label' => 'Experience (years)', 'value' => $nurseProfile->years_of_experience ?? 0],
+        ];
+
+        $activity = \App\Models\Appointment::with(['patient', 'doctor'])
+            ->whereDate('appointment_date', '>=', today())
+            ->orderBy('appointment_date')->orderBy('appointment_time')
+            ->take(5)->get()
+            ->map(fn ($a) => ['icon' => 'fa-user-injured', 'color' => 'text-blue-500',
+                'text' => optional($a->patient)->name . ' with ' . optional($a->doctor)->name . ' on ' . $a->appointment_date->format('M d, Y'),
+                'time' => $a->created_at]);
+
+        return view('nurse.dashboard', compact('user', 'nurseProfile', 'stats', 'activity'));
     }
 
     /**

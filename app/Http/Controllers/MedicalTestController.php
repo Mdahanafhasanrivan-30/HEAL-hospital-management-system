@@ -42,7 +42,7 @@ class MedicalTestController extends Controller
     // Show test details for patient
     public function showForPatient(Test $test)
     {
-        if ($test->patient_id !== Auth::id()) {
+        if ((int) $test->patient_id !== (int) Auth::id()) {
             abort(403);
         }
 
@@ -92,8 +92,8 @@ class MedicalTestController extends Controller
 
         if ($request->hasFile('report_file')) {
             // Delete old report if exists
-            if ($test->report_file_path && Storage::exists('public/' . $test->report_file_path)) {
-                Storage::delete('public/' . $test->report_file_path);
+            if ($test->report_file_path && Storage::disk('public')->exists($test->report_file_path)) {
+                Storage::disk('public')->delete($test->report_file_path);
             }
 
             $file = $request->file('report_file');
@@ -122,9 +122,9 @@ class MedicalTestController extends Controller
         // Use user_type instead of role for authentication
         $userType = $user->user_type ?? null;
         
-        if ($userType === 'doctor' && $user->id === $test->doctor_id) {
+        if ($userType === 'doctor' && (int) $user->id === (int) $test->doctor_id) {
             $canView = true;
-        } elseif ($userType === 'patient' && $user->id === $test->patient_id) {
+        } elseif ($userType === 'patient' && (int) $user->id === (int) $test->patient_id) {
             $canView = true;
         } elseif ($userType === 'staff') {
             $canView = true;
@@ -139,9 +139,10 @@ class MedicalTestController extends Controller
             abort(404, 'Test report has not been uploaded yet.');
         }
         
-        $filePath = 'public/' . $test->report_file_path;
+        // Reports are stored on the "public" disk (see uploadReport)
+        $filePath = $test->report_file_path;
         
-        if (!Storage::exists($filePath)) {
+        if (!Storage::disk('public')->exists($filePath)) {
             abort(404, 'Test report file could not be found.');
         }
         
@@ -161,7 +162,7 @@ class MedicalTestController extends Controller
         }
         
         // For doctors and staff, direct download
-        return Storage::download($filePath, $test->report_file_name);
+        return Storage::disk('public')->download($filePath, $test->report_file_name);
     }
     
     // Direct download method for patients (called via JavaScript)
@@ -170,7 +171,7 @@ class MedicalTestController extends Controller
         $user = Auth::user();
         
         // Verify patient access
-        if ($user->user_type !== 'patient' || $user->id !== $test->patient_id) {
+        if ($user->user_type !== 'patient' || (int) $user->id !== (int) $test->patient_id) {
             abort(403, 'Unauthorized');
         }
         
@@ -178,13 +179,14 @@ class MedicalTestController extends Controller
             abort(404, 'Report not found');
         }
         
-        $filePath = 'public/' . $test->report_file_path;
+        // Reports are stored on the "public" disk (see uploadReport)
+        $filePath = $test->report_file_path;
         
-        if (!Storage::exists($filePath)) {
+        if (!Storage::disk('public')->exists($filePath)) {
             abort(404, 'File not found');
         }
         
-        return Storage::download($filePath, $test->report_file_name);
+        return Storage::disk('public')->download($filePath, $test->report_file_name);
     }
 
     // Doctor methods
@@ -211,7 +213,7 @@ class MedicalTestController extends Controller
     public function show(Test $test)
     {
         // Check if the authenticated doctor is the one who prescribed this test
-        if (Auth::user()->user_type !== 'doctor' || Auth::user()->id !== $test->doctor_id) {
+        if (Auth::user()->user_type !== 'doctor' || (int) Auth::user()->id !== (int) $test->doctor_id) {
             abort(403, 'Unauthorized to view this test');
         }
         

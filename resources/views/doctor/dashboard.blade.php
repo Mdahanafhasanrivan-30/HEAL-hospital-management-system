@@ -67,8 +67,8 @@
                         <i class="fas fa-users text-2xl"></i>
                     </div>
                     <div class="ml-4">
-                        <p class="text-sm font-medium text-gray-600">Total Patients</p>
-                        <p class="text-2xl font-semibold text-gray-900">24</p>
+                        <p class="text-sm font-medium text-gray-600">{{ $stats[0]['label'] }}</p>
+                        <p class="text-2xl font-semibold text-gray-900">{{ $stats[0]['value'] }}</p>
                     </div>
                 </div>
             </div>
@@ -79,8 +79,8 @@
                         <i class="fas fa-calendar-check text-2xl"></i>
                     </div>
                     <div class="ml-4">
-                        <p class="text-sm font-medium text-gray-600">Today's Appointments</p>
-                        <p class="text-2xl font-semibold text-gray-900">8</p>
+                        <p class="text-sm font-medium text-gray-600">{{ $stats[1]['label'] }}</p>
+                        <p class="text-2xl font-semibold text-gray-900">{{ $stats[1]['value'] }}</p>
                     </div>
                 </div>
             </div>
@@ -91,8 +91,8 @@
                         <i class="fas fa-stethoscope text-2xl"></i>
                     </div>
                     <div class="ml-4">
-                        <p class="text-sm font-medium text-gray-600">Consultations</p>
-                        <p class="text-2xl font-semibold text-gray-900">156</p>
+                        <p class="text-sm font-medium text-gray-600">{{ $stats[2]['label'] }}</p>
+                        <p class="text-2xl font-semibold text-gray-900">{{ $stats[2]['value'] }}</p>
                     </div>
                 </div>
             </div>
@@ -103,8 +103,8 @@
                         <i class="fas fa-star text-2xl"></i>
                     </div>
                     <div class="ml-4">
-                        <p class="text-sm font-medium text-gray-600">Rating</p>
-                        <p class="text-2xl font-semibold text-gray-900">4.8</p>
+                        <p class="text-sm font-medium text-gray-600">{{ $stats[3]['label'] }}</p>
+                        <p class="text-2xl font-semibold text-gray-900">{{ $stats[3]['value'] }}</p>
                     </div>
                 </div>
             </div>
@@ -163,25 +163,25 @@
                             <span class="text-sm font-medium text-gray-700">Issue Prescription</span>
                         </a>
 
-                        <button class="flex flex-col items-center p-4 border border-gray-200 rounded-lg hover:border-purple-300 hover:bg-purple-50 transition-colors">
+                        <a href="{{ route('doctor.appointments') }}" class="flex flex-col items-center p-4 border border-gray-200 rounded-lg hover:border-purple-300 hover:bg-purple-50 transition-colors">
                             <i class="fas fa-clipboard-list text-2xl text-purple-600 mb-2"></i>
                             <span class="text-sm font-medium text-gray-700">Patient Records</span>
-                        </button>
+                        </a>
 
-                        <button class="flex flex-col items-center p-4 border border-gray-200 rounded-lg hover:border-orange-300 hover:bg-orange-50 transition-colors">
+                        <a href="{{ route('doctor.appointments') }}" class="flex flex-col items-center p-4 border border-gray-200 rounded-lg hover:border-orange-300 hover:bg-orange-50 transition-colors">
                             <i class="fas fa-prescription-bottle-alt text-2xl text-orange-600 mb-2"></i>
                             <span class="text-sm font-medium text-gray-700">Prescriptions</span>
-                        </button>
+                        </a>
 
-                        <button class="flex flex-col items-center p-4 border border-gray-200 rounded-lg hover:border-red-300 hover:bg-red-50 transition-colors">
+                        <a href="{{ route('doctor.medical-tests') }}" class="flex flex-col items-center p-4 border border-gray-200 rounded-lg hover:border-red-300 hover:bg-red-50 transition-colors">
                             <i class="fas fa-chart-line text-2xl text-red-600 mb-2"></i>
                             <span class="text-sm font-medium text-gray-700">Reports</span>
-                        </button>
+                        </a>
 
-                        <button class="flex flex-col items-center p-4 border border-gray-200 rounded-lg hover:border-indigo-300 hover:bg-indigo-50 transition-colors">
+                        <a href="{{ route('doctor.profile.edit') }}" class="flex flex-col items-center p-4 border border-gray-200 rounded-lg hover:border-indigo-300 hover:bg-indigo-50 transition-colors">
                             <i class="fas fa-cog text-2xl text-indigo-600 mb-2"></i>
                             <span class="text-sm font-medium text-gray-700">Settings</span>
-                        </button>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -192,35 +192,19 @@
             <div class="bg-white rounded-lg shadow p-6">
                 <h3 class="text-lg font-semibold text-gray-900 mb-4">Recent Activity</h3>
                 <div class="space-y-4">
+                    @forelse($activity as $item)
                     <div class="flex items-center p-3 bg-gray-50 rounded-lg">
                         <div class="flex-shrink-0">
-                            <i class="fas fa-user-plus text-green-500"></i>
+                            <i class="fas {{ $item['icon'] }} {{ $item['color'] }}"></i>
                         </div>
                         <div class="ml-3">
-                            <p class="text-sm text-gray-900">New patient registration: John Doe</p>
-                            <p class="text-xs text-gray-500">2 hours ago</p>
+                            <p class="text-sm text-gray-900">{{ $item['text'] }}</p>
+                            <p class="text-xs text-gray-500">{{ optional($item['time'])->diffForHumans() }}</p>
                         </div>
                     </div>
-                    
-                    <div class="flex items-center p-3 bg-gray-50 rounded-lg">
-                        <div class="flex-shrink-0">
-                            <i class="fas fa-calendar-check text-blue-500"></i>
-                        </div>
-                        <div class="ml-3">
-                            <p class="text-sm text-gray-900">Appointment completed: Jane Smith</p>
-                            <p class="text-xs text-gray-500">4 hours ago</p>
-                        </div>
-                    </div>
-                    
-                    <div class="flex items-center p-3 bg-gray-50 rounded-lg">
-                        <div class="flex-shrink-0">
-                            <i class="fas fa-prescription text-purple-500"></i>
-                        </div>
-                        <div class="ml-3">
-                            <p class="text-sm text-gray-900">Prescription updated for Patient #123</p>
-                            <p class="text-xs text-gray-500">6 hours ago</p>
-                        </div>
-                    </div>
+                    @empty
+                    <p class="text-sm text-gray-500">No recent activity yet.</p>
+                    @endforelse
                 </div>
             </div>
         </div>

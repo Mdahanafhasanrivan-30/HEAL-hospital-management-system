@@ -77,15 +77,15 @@ class Test extends Model
 
     public function getReportUrlAttribute()
     {
-        if ($this->report_file_path && Storage::exists('public/' . $this->report_file_path)) {
-            return Storage::url('public/' . $this->report_file_path);
+        if ($this->report_file_path && Storage::disk('public')->exists($this->report_file_path)) {
+            return Storage::disk('public')->url($this->report_file_path);
         }
         return null;
     }
 
     public function hasReport()
     {
-        return !empty($this->report_file_path) && Storage::exists('public/' . $this->report_file_path);
+        return !empty($this->report_file_path) && Storage::disk('public')->exists($this->report_file_path);
     }
 
     public function canBeConfirmedByPatient()

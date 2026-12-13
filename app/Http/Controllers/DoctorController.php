@@ -23,8 +23,33 @@ class DoctorController extends Controller
             // Handle case where table doesn't exist yet
             $doctorProfile = null;
         }
-        
-        return view('doctor.dashboard', compact('user', 'doctorProfile'));
+
+        // Real numbers for the dashboard cards (they used to be hard-coded)
+        $appointments = \App\Models\Appointment::where('doctor_id', $user->id);
+        $stats = [
+            ['label' => 'Total Patients', 'value' => (clone $appointments)->distinct()->count('patient_id')],
+            ['label' => "Today's Appointments", 'value' => (clone $appointments)->whereDate('appointment_date', today())->count()],
+            ['label' => 'Consultations', 'value' => (clone $appointments)->where('patient_attended', true)->where('doctor_visited', true)->count()],
+            ['label' => 'Tests Ordered', 'value' => \App\Models\Test::where('doctor_id', $user->id)->count()],
+        ];
+
+        $activity = collect();
+        foreach (\App\Models\Appointment::with('patient')->where('doctor_id', $user->id)->latest('updated_at')->take(3)->get() as $a) {
+            $activity->push(['icon' => 'fa-calendar-check', 'color' => 'text-blue-500',
+                'text' => 'Appointment with ' . optional($a->patient)->name . ' on ' . $a->appointment_date->format('M d, Y'),
+                'time' => $a->updated_at]);
+        }
+        foreach (\App\Models\Prescription::with('patient')->where('doctor_id', $user->id)->latest()->take(3)->get() as $p) {
+            $activity->push(['icon' => 'fa-prescription', 'color' => 'text-purple-500',
+                'text' => 'Prescription issued for ' . optional($p->patient)->name, 'time' => $p->created_at]);
+        }
+        foreach (\App\Models\Test::with('patient')->where('doctor_id', $user->id)->latest()->take(3)->get() as $t) {
+            $activity->push(['icon' => 'fa-vial', 'color' => 'text-green-500',
+                'text' => $t->test_name . ' ordered for ' . optional($t->patient)->name . ' (' . $t->status . ')', 'time' => $t->created_at]);
+        }
+        $activity = $activity->sortByDesc('time')->take(5)->values();
+
+        return view('doctor.dashboard', compact('user', 'doctorProfile', 'stats', 'activity'));
     }
 
     /**

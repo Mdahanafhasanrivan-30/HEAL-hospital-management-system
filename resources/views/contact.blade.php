@@ -21,7 +21,22 @@
             <div class="medical-card p-8">
                 <h2 class="text-3xl font-bold text-gray-900 mb-6">Send us a Message</h2>
                 
-                <form action="#" method="POST" class="space-y-6">
+                @if(session('success'))
+                    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg mb-6">
+                        {{ session('success') }}
+                    </div>
+                @endif
+                @if ($errors->any())
+                    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg mb-6">
+                        <ul class="list-disc list-inside">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                <form id="contact-form" action="{{ route('contact.submit') }}" method="POST" class="space-y-6">
                     @csrf
                     
                     <div class="grid md:grid-cols-2 gap-6">
@@ -32,6 +47,7 @@
                             <input 
                                 id="first_name" 
                                 name="first_name" 
+                                value="{{ old('first_name') }}"
                                 type="text" 
                                 required 
                                 class="appearance-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-all duration-300"
@@ -46,6 +62,7 @@
                             <input 
                                 id="last_name" 
                                 name="last_name" 
+                                value="{{ old('last_name') }}"
                                 type="text" 
                                 required 
                                 class="appearance-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-all duration-300"
@@ -62,6 +79,7 @@
                             <input 
                                 id="email" 
                                 name="email" 
+                                value="{{ old('email') }}"
                                 type="email" 
                                 required 
                                 class="appearance-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-all duration-300"
@@ -76,6 +94,7 @@
                             <input 
                                 id="phone" 
                                 name="phone" 
+                                value="{{ old('phone') }}"
                                 type="tel" 
                                 class="appearance-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-all duration-300"
                                 placeholder="Enter your phone number"
@@ -90,6 +109,7 @@
                         <input 
                             id="organization" 
                             name="organization" 
+                                value="{{ old('organization') }}"
                             type="text" 
                             class="appearance-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-all duration-300"
                             placeholder="Enter your organization name"
@@ -127,7 +147,7 @@
                             required 
                             class="appearance-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-all duration-300"
                             placeholder="Tell us how we can help you..."
-                        ></textarea>
+                        >{{ old('message') }}</textarea>
                     </div>
 
                     <div class="flex items-center">
@@ -334,9 +354,8 @@
         }
     }
 
-    // Form validation
-    document.querySelector('form').addEventListener('submit', function(e) {
-        e.preventDefault();
+    // Form validation (targets the contact form only, so the navbar logout form keeps working)
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
         
         // Simple form validation
         const requiredFields = ['first_name', 'last_name', 'email', 'subject', 'message'];
@@ -352,9 +371,8 @@
             }
         });
         
-        if (isValid) {
-            alert('Thank you for your message! We will get back to you soon.');
-        } else {
+        if (!isValid) {
+            e.preventDefault();
             alert('Please fill in all required fields.');
         }
     });

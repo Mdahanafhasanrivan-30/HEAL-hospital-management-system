@@ -140,7 +140,6 @@
                         <option value="doctor" {{ old('user_type') == 'doctor' ? 'selected' : '' }}>Doctor</option>
                         <option value="nurse" {{ old('user_type') == 'nurse' ? 'selected' : '' }}>Nurse</option>
                         <option value="staff" {{ old('user_type') == 'staff' ? 'selected' : '' }}>Staff Member</option>
-                        <option value="admin" {{ old('user_type') == 'admin' ? 'selected' : '' }}>Admin</option>
                     </select>
                     <p class="mt-1 text-xs text-gray-500">Choose the role that best describes your position</p>
                 </div>
@@ -215,9 +214,9 @@
                     >
                     <label for="terms" class="ml-2 block text-sm text-gray-700">
                         I agree to the 
-                        <a href="#" class="text-blue-600 hover:text-blue-500">Terms and Conditions</a> 
+                        <a href="{{ route('terms.show') }}" target="_blank" class="text-blue-600 hover:text-blue-500">Terms and Conditions</a> 
                         and 
-                        <a href="#" class="text-blue-600 hover:text-blue-500">Privacy Policy</a>
+                        <a href="{{ route('policy.show') }}" target="_blank" class="text-blue-600 hover:text-blue-500">Privacy Policy</a>
                     </label>
                 </div>
 

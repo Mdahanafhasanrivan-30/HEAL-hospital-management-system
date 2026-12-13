@@ -142,8 +142,8 @@ class MedicalHistoryController extends Controller
             return redirect()->back()->with('error', 'File not found.');
         }
 
-        return response()->download(
-            storage_path('app/public/' . $medicalHistory->uploaded_file_path),
+        return Storage::disk('public')->download(
+            $medicalHistory->uploaded_file_path,
             $medicalHistory->uploaded_file_name
         );
     }
@@ -216,8 +216,8 @@ class MedicalHistoryController extends Controller
             return redirect()->back()->with('error', 'File not found.');
         }
 
-        return response()->download(
-            storage_path('app/public/' . $medicalHistory->uploaded_file_path),
+        return Storage::disk('public')->download(
+            $medicalHistory->uploaded_file_path,
             $medicalHistory->uploaded_file_name
         );
     }

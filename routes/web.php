@@ -15,6 +15,7 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/about', [HomeController::class, 'about'])->name('about');
 Route::get('/services', [HomeController::class, 'services'])->name('services');
 Route::get('/contact', [HomeController::class, 'contact'])->name('contact');
+Route::post('/contact', [HomeController::class, 'submitContact'])->middleware('throttle:5,1')->name('contact.submit');
 
 // Custom Authentication Routes
 Route::get('/login', [CustomAuthController::class, 'showLoginForm'])->name('login');
@@ -44,6 +45,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
     Route::put('/users/{user}', [AdminController::class, 'updateUser'])->name('admin.users.update');
     Route::delete('/users/{user}', [AdminController::class, 'deleteUser'])->name('admin.users.delete');
     Route::get('/api/users/{type}', [AdminController::class, 'getUsersByType'])->name('admin.users.by-type');
+    Route::get('/messages', [AdminController::class, 'messages'])->name('admin.messages');
     Route::get('/appointments/create', [AppointmentController::class, 'create'])->name('admin.appointments.create');
     Route::post('/appointments', [AppointmentController::class, 'store'])->name('admin.appointments.store');
     Route::get('/appointment-requests', [AppointmentController::class, 'adminAppointmentRequests'])->name('admin.appointment-requests');
@@ -52,7 +54,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
 });
 
 // Doctor Routes
-Route::middleware(['auth'])->prefix('doctor')->group(function () {
+Route::middleware(['auth', 'role:doctor'])->prefix('doctor')->group(function () {
     Route::get('/dashboard', [DoctorController::class, 'dashboard'])->name('doctor.dashboard');
     Route::get('/profile/edit', [DoctorController::class, 'editProfile'])->name('doctor.profile.edit');
     Route::put('/profile', [DoctorController::class, 'updateProfile'])->name('doctor.profile.update');
@@ -68,7 +70,7 @@ Route::middleware(['auth'])->prefix('doctor')->group(function () {
 });
 
 // Patient Routes
-Route::middleware(['auth'])->prefix('patient')->group(function () {
+Route::middleware(['auth', 'role:patient'])->prefix('patient')->group(function () {
     Route::get('/dashboard', [PatientController::class, 'dashboard'])->name('patient.dashboard');
     Route::get('/profile/edit', [PatientController::class, 'editProfile'])->name('patient.profile.edit');
     Route::put('/profile', [PatientController::class, 'updateProfile'])->name('patient.profile.update');
@@ -93,7 +95,7 @@ Route::middleware(['auth'])->prefix('patient')->group(function () {
 });
 
 // Doctor Routes
-Route::middleware(['auth'])->prefix('doctor')->group(function () {
+Route::middleware(['auth', 'role:doctor'])->prefix('doctor')->group(function () {
     Route::get('/dashboard', [DoctorController::class, 'dashboard'])->name('doctor.dashboard');
     Route::get('/profile/edit', [DoctorController::class, 'editProfile'])->name('doctor.profile.edit');
     Route::put('/profile', [DoctorController::class, 'updateProfile'])->name('doctor.profile.update');
@@ -111,14 +113,14 @@ Route::middleware(['auth'])->prefix('doctor')->group(function () {
 });
 
 // Nurse Routes
-Route::middleware(['auth'])->prefix('nurse')->group(function () {
+Route::middleware(['auth', 'role:nurse'])->prefix('nurse')->group(function () {
     Route::get('/dashboard', [NurseController::class, 'dashboard'])->name('nurse.dashboard');
     Route::get('/profile/edit', [NurseController::class, 'editProfile'])->name('nurse.profile.edit');
     Route::put('/profile', [NurseController::class, 'updateProfile'])->name('nurse.profile.update');
 });
 
 // Staff Routes
-Route::middleware(['auth'])->prefix('staff')->group(function () {
+Route::middleware(['auth', 'role:staff'])->prefix('staff')->group(function () {
     Route::get('/dashboard', [StaffController::class, 'dashboard'])->name('staff.dashboard');
     Route::get('/profile/edit', [StaffController::class, 'editProfile'])->name('staff.profile.edit');
     Route::put('/profile', [StaffController::class, 'updateProfile'])->name('staff.profile.update');

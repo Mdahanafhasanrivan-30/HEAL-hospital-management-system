@@ -13,6 +13,12 @@ class NurseProfile extends Model
         'user_id',
         'designation',
         'department',
+        'license_number',
+        'specialization',
+        'years_of_experience',
+        'shift_preference',
+        'certifications',
+        'bio',
     ];
 
     /**

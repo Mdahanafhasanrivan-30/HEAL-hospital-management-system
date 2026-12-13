@@ -81,7 +81,8 @@ class CustomAuthController extends Controller
             'contact_no' => 'required|string|max:20',
             'gender' => 'required|in:male,female,other',
             'birth_date' => 'required|date|before:today',
-            'user_type' => 'required|in:admin,doctor,patient,nurse,staff',
+            // Admin accounts can only be created by an existing admin
+            'user_type' => 'required|in:doctor,patient,nurse,staff',
         ], [
             'password.regex' => 'Password must contain at least one uppercase letter, one lowercase letter, one digit, and one special character.'
         ]);
