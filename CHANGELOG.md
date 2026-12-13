@@ -20,6 +20,8 @@ All changes on the `fix/bugs-and-deployment` branch. Existing behaviour and stru
 | `resources/views/contact.blade.php` | The form script targets the contact form by id. | The script grabbed the first `<form>` on the page, which for logged-in users is the navbar Logout form, so Logout did nothing on the Contact page. |
 | `resources/views/doctor/appointments.blade.php`, `resources/views/admin/appointment-requests.blade.php` | Patient age and phone come from the user record. | They read non-existent profile fields and always showed "N/A". |
 | `resources/views/auth/custom-login.blade.php`, `custom-register.blade.php` | "Forgot your password?", "Terms" and "Privacy Policy" link to real pages. | They were `href="#"` dead links. |
+| `app/Http/Controllers/Auth/CustomAuthController.php` | Patients go straight to `/patient/dashboard` after login or sign-up. | They were sent to the generic `/dashboard`, which loaded a second page and redirected with JavaScript. |
+| `tests/Feature/AuthenticationTest.php` | Expects the patient dashboard after login. | Matches the redirect above. |
 | `tests/Feature/RegistrationTest.php` | Sends the fields the custom registration form requires. | The stock Jetstream test did not match the app's registration form and failed. |
 
 ## Finished features
@@ -40,7 +42,7 @@ All changes on the `fix/bugs-and-deployment` branch. Existing behaviour and stru
 | `database/seeders/DemoDataSeeder.php` (new), `DatabaseSeeder.php` | Demo accounts for every role (same logins as `AdminUserSeeder`), doctor/patient/nurse/staff profiles, appointments, a prescription, lab tests, a pending request and a medical history. Safe to run repeatedly. `DatabaseSeeder` now calls it. | Recruiters can log in and see a populated system. |
 | `tests/Feature/HospitalWorkflowTest.php` (new) | 11 end-to-end tests covering every role's pages and the full booking, approval, prescription, lab-test and report flow. | Guards all the fixes above. `php artisan test`: 36 passed. |
 | `Dockerfile`, `docker/start.sh`, `.dockerignore`, `docker-compose.yml` (new) | Production image (PHP 8.3 + Apache, Vite build), runs migrations and demo seed on start; local stack with PostgreSQL. | Free hosts that support Laravel run Docker. |
-| `render.yaml`, `DEPLOYMENT.md` (new) | Render free web service blueprint and step-by-step guide using Neon's free PostgreSQL. | Render's own free database is deleted after 30 days; Neon's is not. |
+| `render.yaml`, `DEPLOYMENT.md` (new) | Render free web service blueprint (cookie sessions and file cache to keep database round trips low) and step-by-step guide using Neon's free PostgreSQL with a direct, non-pooled connection. | Render's own free database is deleted after 30 days; Neon's is not. |
 | `bootstrap/app.php`, `app/Providers/AppServiceProvider.php`, `config/database.php` | Trust the host's proxy, force HTTPS links in production, `DB_SSLMODE` setting. | Without these, forms and links break behind Render's HTTPS proxy and Neon requires SSL. |
 | `package-lock.json` (new) | Locks front-end dependency versions. | Reproducible builds. |
 | `README.md` | Live demo section with demo logins, Docker and deployment sections, corrected model and migration counts and seeding notes; removed the default Laravel boilerplate at the bottom. | Recruiter-facing documentation. |

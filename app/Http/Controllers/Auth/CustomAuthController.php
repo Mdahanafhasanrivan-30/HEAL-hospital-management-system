@@ -44,6 +44,8 @@ class CustomAuthController extends Controller
                     return redirect()->intended('/nurse/dashboard');
                 case 'staff':
                     return redirect()->intended('/staff/dashboard');
+                case 'patient':
+                    return redirect()->intended('/patient/dashboard');
                 default:
                     return redirect()->intended('/dashboard');
             }
@@ -114,6 +116,8 @@ class CustomAuthController extends Controller
                 return redirect('/nurse/dashboard');
             case 'staff':
                 return redirect('/staff/dashboard');
+            case 'patient':
+                return redirect('/patient/dashboard');
             default:
                 return redirect('/dashboard');
         }
